@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merve Aydın | Kişisel Danışmanlık &amp; Koçluk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #2B231D;
+    --bg-soft: #372B22;
+    --cream: #F3E9DC;
+    --tan: #C9B9A3;
+    --amber: #E3A44D;
+    --sage: #8FA07E;
+    --line: rgba(243,233,220,0.14);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    max-width:680px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  a{ color:inherit; }
+
+  /* ---------- Eyebrow / labels ---------- */
+  .eyebrow{
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+    font-weight:600;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:120px 0 80px;
+    overflow:hidden;
+  }
+
+  .glow{
+    position:absolute;
+    top:-160px;
+    left:50%;
+    transform:translateX(-50%);
+    width:520px;
+    height:520px;
+    background:radial-gradient(circle, rgba(227,164,77,0.20) 0%, rgba(227,164,77,0) 70%);
+    pointer-events:none;
+  }
+
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(2.1rem, 5vw, 3.1rem);
+    line-height:1.18;
+    margin:18px 0 22px;
+    max-width:11.5ch;
+  }
+
+  .hero h1 em{
+    font-style:italic;
+    color:var(--amber);
+  }
+
+  .hero p.lede{
+    color:var(--tan);
+    font-size:1.05rem;
+    max-width:46ch;
+    margin-bottom:34px;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--amber);
+    color:#2B231D;
+    font-weight:600;
+    font-size:0.95rem;
+    padding:14px 26px;
+    border-radius:100px;
+    text-decoration:none;
+    transition:transform 0.2s ease, background 0.2s ease;
+  }
+
+  .btn:hover{ background:#eeb765; transform:translateY(-1px); }
+  .btn:focus-visible{ outline:2px solid var(--cream); outline-offset:3px; }
+
+  /* ---------- Hand-drawn divider (signature element) ---------- */
+  .divider{
+    width:100%;
+    max-width:220px;
+    margin:0 auto;
+    display:block;
+    opacity:0.55;
+  }
+  .divider path{
+    stroke:var(--amber);
+    stroke-width:2;
+    fill:none;
+    stroke-linecap:round;
+  }
+  .section-divider{ padding:6px 0 6px; }
+
+  /* ---------- Sections generic ---------- */
+  section{ padding:64px 0; }
+
+  h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(1.5rem, 3vw, 1.9rem);
+    margin-bottom:28px;
+  }
+
+  /* ---------- About ---------- */
+  .about p{
+    color:var(--tan);
+    margin-bottom:16px;
+    max-width:52ch;
+  }
+  .about strong{ color:var(--cream); font-weight:600; }
+
+  /* ---------- Services (session menu style) ---------- */
+  .service{
+    border-top:1px solid var(--line);
+    padding:26px 0;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:8px;
+  }
+  .service:last-child{ border-bottom:1px solid var(--line); }
+
+  .service-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+  }
+
+  .service h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:1.2rem;
+  }
+
+  .service .tag{
+    font-size:0.8rem;
+    color:var(--sage);
+    white-space:nowrap;
+    font-weight:500;
+  }
+
+  .service p{
+    color:var(--tan);
+    font-size:0.96rem;
+    max-width:52ch;
+  }
+
+  /* ---------- Process ---------- */
+  .steps{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+  }
+  .step{
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+  }
+  .step .num{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    color:var(--amber);
+    font-size:1.3rem;
+    line-height:1.4;
+    width:34px;
+    flex-shrink:0;
+  }
+  .step p{ color:var(--tan); margin:0; }
+  .step strong{ color:var(--cream); }
+
+  /* ---------- Contact / closing ---------- */
+  .closing{
+    text-align:center;
+    padding:80px 0 100px;
+  }
+  .closing h2{ margin-bottom:14px; }
+  .closing p{
+    color:var(--tan);
+    max-width:42ch;
+    margin:0 auto 30px;
+  }
+
+  footer{
+    text-align:center;
+    padding:30px 0 50px;
+    color:var(--tan);
+    font-size:0.82rem;
+    opacity:0.7;
+  }
+
+  @media (max-width:480px){
+    .hero{ padding:90px 0 60px; }
+    .service-top{ flex-direction:column; gap:4px; }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    .btn{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <!-- Adını, başlığını ve kısa açıklamanı burada değiştirebilirsin -->
+  <section class="hero">
+    <div class="glow"></div>
+    <p class="eyebrow">Kişisel Danışmanlık &amp; Koçluk</p>
+    <h1>Hayatının bir sonraki bölümünde <em>sana eşlik ediyorum.</em></h1>
+    <p class="lede">
+      Merhaba, ben Merve. Kariyer, ilişkiler veya sadece kendini yeniden bulma konusunda
+      tıkandığın noktalarda, birlikte düşünüp birlikte yol alıyoruz.
+    </p>
+    <!-- E-posta adresini kendi adresinle değiştir -->
+    <a class="btn" href="mailto:merve@ornek.com">
+      Bana yaz
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#2B231D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+
+  <div class="section-divider">
+    <svg class="divider" viewBox="0 0 220 20" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 10 Q 30 2, 55 10 T 110 10 T 165 10 T 218 10"/>
+    </svg>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about">
+    <h2>Kısaca ben</h2>
+    <p>
+      10 yıldır insanlarla <strong>bire bir</strong> çalışıyorum — kimi zaman bir kariyer dönüşü,
+      kimi zaman bir karar anı, kimi zaman sadece "bir yerde kayboldum" hissiyle geliyorlar.
+    </p>
+    <p>
+      Amacım sana hazır cevaplar vermek değil; kendi cevaplarını bulman için doğru soruları
+      sorduğum, güvenli ve yargısız bir alan açmak.
+    </p>
+  </section>
+
+  <div class="section-divider">
+    <svg class="divider" viewBox="0 0 220 20" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 10 Q 30 2, 55 10 T 110 10 T 165 10 T 218 10"/>
+    </svg>
+  </div>
+
+  <!-- ============ HİZMETLER ============ -->
+  <!-- Kendi hizmetlerini buraya ekleyip çıkarabilirsin -->
+  <section>
+    <h2>Birlikte neler yapabiliriz</h2>
+
+    <div class="service">
+      <div class="service-top">
+        <h3>Tanışma Görüşmesi</h3>
+        <span class="tag">30 dk · ücretsiz</span>
+      </div>
+      <p>Neyle geldiğini anlatman, benim de nasıl çalıştığımı görmen için kısa bir sohbet.</p>
+    </div>
+
+    <div class="service">
+      <div class="service-top">
+        <h3>Bireysel Koçluk Seansı</h3>
+        <span class="tag">60 dk</span>
+      </div>
+      <p>Belirlediğin bir konu üzerine derinlemesine çalıştığımız, düzenli tekrarlanan seanslar.</p>
+    </div>
+
+    <div class="service">
+      <div class="service-top">
+        <h3>Kariyer Danışmanlığı</h3>
+        <span class="tag">6 seanslık program</span>
+      </div>
+      <p>Yön değiştirmek, terfi etmek ya da yeni bir alana geçmek isteyenler için yapılandırılmış bir süreç.</p>
+    </div>
+
+    <div class="service">
+      <div class="service-top">
+        <h3>Tek Seferlik Görüşme</h3>
+        <span class="tag">45 dk</span>
+      </div>
+      <p>Acil bir karar öncesinde ya da net bir konuda ikinci bir bakış açısına ihtiyacın olduğunda.</p>
+    </div>
+  </section>
+
+  <div class="section-divider">
+    <svg class="divider" viewBox="0 0 220 20" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 10 Q 30 2, 55 10 T 110 10 T 165 10 T 218 10"/>
+    </svg>
+  </div>
+
+  <!-- ============ SÜREÇ ============ -->
+  <section>
+    <h2>Nasıl başlıyoruz</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="num">1.</span>
+        <p><strong>Yaz</strong> — Kısaca neyle geldiğini anlat, sana 24 saat içinde dönüş yapıyorum.</p>
+      </div>
+      <div class="step">
+        <span class="num">2.</span>
+        <p><strong>Tanışalım</strong> — Ücretsiz ön görüşmede birbirimizi tanıyoruz.</p>
+      </div>
+      <div class="step">
+        <span class="num">3.</span>
+        <p><strong>Yola çıkalım</strong> — Sana uygun sıklıkta, birlikte belirlediğimiz bir plana göre devam ediyoruz.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KAPANIŞ / İLETİŞİM ============ -->
+  <section class="closing">
+    <p class="eyebrow">Hazır olduğunda</p>
+    <h2>Bir adım atmak yeterli.</h2>
+    <p>Ne konuşacağımızı bilmene gerek yok, sadece yazman yeterli.</p>
+    <a class="btn" href="mailto:merve@ornek.com">merve@ornek.com</a>
+  </section>
+
+  <footer>
+    © 2026 Merve Aydın — Kişisel Danışmanlık &amp; Koçluk
+  </footer>
+
+</div>
+
+</body>
+</html>
